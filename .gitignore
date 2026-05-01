@@ -6,6 +6,7 @@ dist/
 .vscode/
 .claude/
 *.log
+~$*.docx
 .cache/
 *.tsbuildinfo
 
@@ -17,6 +18,7 @@ docs/source-code.html
 docs/source-code.pdf
 docs/user-manual.pdf
 docs/co-development-agreement.docx
+docs/co-development-agreement-filled.docx
 docs/*preview*.png
 docs/screenshots/
 软著要求.md

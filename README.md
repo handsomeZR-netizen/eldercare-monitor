@@ -1,7 +1,7 @@
-# ElderCare Monitor
+# 智慧养老安全监护系统
 
 <p align="center">
-  <img alt="ElderCare Monitor" src="https://capsule-render.vercel.app/api?type=waving&height=180&color=0:0EA5E9,50:22C55E,100:F97316&text=ElderCare%20Monitor&fontColor=ffffff&fontSize=42&fontAlignY=36&desc=Smart%20eldercare%20safety%20monitoring%20with%20real-time%20alerts&descAlignY=58" />
+  <img alt="智慧养老安全监护系统" src="https://capsule-render.vercel.app/api?type=waving&height=180&color=0:0EA5E9,50:22C55E,100:F97316&text=ElderCare%20Monitor&fontColor=ffffff&fontSize=42&fontAlignY=36&desc=Realtime%20Safety%20Monitoring%20Dashboard&descAlignY=58" />
 </p>
 
 <p align="center">
@@ -11,118 +11,120 @@
   <a href="https://www.typescriptlang.org"><img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.6-3178C6?style=for-the-badge&logo=typescript&logoColor=white" /></a>
   <a href="https://hono.dev"><img alt="Hono" src="https://img.shields.io/badge/Hono-4-E36002?style=for-the-badge&logo=hono&logoColor=white" /></a>
   <a href="https://tailwindcss.com"><img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" /></a>
-  <img alt="WebSocket" src="https://img.shields.io/badge/WebSocket-Realtime-22C55E?style=for-the-badge" />
+  <img alt="WebSocket" src="https://img.shields.io/badge/WebSocket-%E5%AE%9E%E6%97%B6%E6%8E%A8%E9%80%81-22C55E?style=for-the-badge" />
   <img alt="Release" src="https://img.shields.io/badge/Release-v1.0.0-F97316?style=for-the-badge" />
 </p>
 
-ElderCare Monitor is a real-time safety monitoring demo for eldercare facilities. It visualizes resident positions on a floor plan, detects abnormal wandering and lingering behavior, broadcasts alerts over WebSocket, and provides playback plus heatmap analysis for event review.
+智慧养老安全监护系统是一套面向养老院、护理院、康养中心等机构场景的实时安全监护平台。系统在楼层平面图上展示老人实时位置，结合规则引擎识别走廊徘徊、卫生间滞留、公共区域长时间停留等异常行为，并通过 WebSocket 将位置变化、告警事件和告警解除状态实时推送到前端。
 
-The project is built as a Bun workspace with a Hono backend, a React/Vite frontend, and a shared TypeScript domain package.
+项目采用 Bun Workspace 组织代码，后端使用 Hono + Bun WebSocket，前端使用 React 19 + Vite + TypeScript，前后端共享一套领域类型与告警阈值配置。
 
-## Highlights
+## 功能亮点
 
-- **Live floor monitoring**: resident markers move on an SVG floor plan with hover cards for room, condition, emergency contact, and behavior profile.
-- **Wandering detection**: a sliding-window rule engine identifies repeated corridor crossings within the same segment.
-- **Lingering detection**: zone-specific thresholds detect long stays in bathrooms, entries, nurse stations, dining areas, lounges, bedrooms, and corridors.
-- **Realtime alert stream**: WebSocket messages push ticks, active alerts, resolved alerts, and simulation speed changes.
-- **Trajectory playback**: query resident history by time range, replay movement, and inspect alert markers on a timeline.
-- **Heatmap analytics**: aggregate recent positions into area-density grids for 15-minute, 1-hour, 6-hour, and 24-hour views.
-- **Soft-copyright material tooling**: local scripts generate source-code identification PDFs, a user manual, and a cooperation agreement from private local config.
+- **实时监控大屏**：在楼层平面图上展示老人位置、房间区域、走廊分段、活动状态和当前告警。
+- **异常徘徊检测**：基于 10 分钟滑动窗口统计走廊分段穿越次数，识别同一区域反复往返行为。
+- **滞留风险识别**：按区域类型配置阈值，例如卫生间 8 分钟、入口 3 分钟、卧室 60 分钟。
+- **告警推送与解除**：通过 WebSocket 推送新增告警、告警解除、系统时钟和模拟倍速变化。
+- **轨迹回放**：按老人和时间范围查询历史位置点，在时间轴上复盘移动路线与告警节点。
+- **热力分析**：按 15 分钟、1 小时、6 小时、24 小时统计区域活跃密度，辅助护理管理复盘。
+- **软著材料工具链**：支持本地生成源代码鉴别材料、使用说明书和合作开发协议，私有申请人信息不会进入公开仓库。
 
-## Architecture
+## 系统架构
 
 ```text
 apps/
-  server/        Hono HTTP API, Bun WebSocket service, simulator, detection engine
-  web/           React 19 + Vite dashboard, playback, heatmap, realtime store
+  server/        后端服务：Hono HTTP API、Bun WebSocket、模拟器、检测引擎
+  web/           前端应用：React 大屏、轨迹回放、热力分析、实时状态管理
 packages/
-  shared/        Shared TypeScript types, alert constants, speed presets
-scripts/         Documentation and software-copyright material generators
+  shared/        前后端共享类型、告警常量、倍速配置
+scripts/         软著材料与截图生成脚本
 docs/
-  diagrams/      Public diagrams used by the manual
+  diagrams/      公开架构图与说明书示意图
 ```
+
+核心数据流：
 
 ```text
-Simulator tick
-  -> position history ring buffer
-  -> wandering / lingering detectors
-  -> alert log
-  -> WebSocket broadcast
-  -> React realtime store
-  -> dashboard, alert feed, playback, heatmap
+模拟器位置更新
+  -> 历史轨迹环形缓冲
+  -> 徘徊 / 滞留检测
+  -> 告警记录
+  -> WebSocket 广播
+  -> 前端实时状态仓库
+  -> 监控大屏 / 告警列表 / 轨迹回放 / 热力图
 ```
 
-## Tech Stack
+## 技术栈
 
-| Layer | Tools |
+| 层级 | 技术 |
 | --- | --- |
-| Runtime | Bun |
-| Backend | Hono, Bun.serve, WebSocket |
-| Frontend | React 19, Vite 6, TypeScript, React Router, Zustand |
-| Styling | Tailwind CSS 4, custom dashboard CSS |
-| Shared model | Workspace package `@eldercare/shared` |
-| Documents | Puppeteer, LaTeX/XeLaTeX, docx |
+| 运行时 | Bun |
+| 后端 | Hono、Bun.serve、WebSocket |
+| 前端 | React 19、Vite 6、TypeScript、React Router、Zustand |
+| 样式 | Tailwind CSS 4、自定义大屏样式 |
+| 共享模型 | Workspace 包 `@eldercare/shared` |
+| 文档生成 | Puppeteer、LaTeX/XeLaTeX、docx |
 
-## Quick Start
+## 快速启动
 
-Install dependencies:
+安装依赖：
 
 ```bash
 bun install
 ```
 
-Start the backend and frontend together:
+同时启动后端和前端：
 
 ```bash
 bun run dev
 ```
 
-Default endpoints:
+默认访问地址：
 
-| Service | URL |
+| 服务 | 地址 |
 | --- | --- |
-| Web app | `http://localhost:5173` |
-| API server | `http://localhost:3000` |
+| 前端页面 | `http://localhost:5173` |
+| 后端 API | `http://localhost:3000` |
 | WebSocket | `ws://localhost:3000/ws` |
-| Health check | `http://localhost:3000/api/health` |
+| 健康检查 | `http://localhost:3000/api/health` |
 
-The simulator starts at 09:00 and advances at `1x` by default. Use the speed controls in the UI or the debug tool below to accelerate alert generation.
+模拟器默认从 09:00 开始，以 `1x` 倍速推进。可以在页面右上角切换倍速，也可以使用调试脚本快速触发演示数据：
 
 ```bash
 bun run --cwd apps/server src/sim/speed-tool.ts 30
 ```
 
-## Available Scripts
+## 常用脚本
 
-| Command | Description |
+| 命令 | 说明 |
 | --- | --- |
-| `bun run dev` | Run server and web app together |
-| `bun run dev:server` | Run only the Hono/Bun backend |
-| `bun run dev:web` | Run only the Vite frontend |
-| `bun run build` | Type-check and build the frontend |
-| `bun run preview` | Preview the built frontend |
-| `bun run docs:scan` | Scan source-code volume before generating copyright material |
-| `bun run docs:source` | Generate source-code identification material |
-| `bun run docs:capture` | Capture UI screenshots for the manual |
-| `bun run docs:manual` | Build the LaTeX user manual PDF |
-| `bun run docs:agreement` | Build the cooperation agreement DOCX |
-| `bun run docs:all` | Run the full document generation pipeline |
+| `bun run dev` | 同时启动后端和前端 |
+| `bun run dev:server` | 仅启动后端服务 |
+| `bun run dev:web` | 仅启动前端开发服务器 |
+| `bun run build` | 类型检查并构建前端 |
+| `bun run preview` | 预览前端构建产物 |
+| `bun run docs:scan` | 扫描源代码材料行数 |
+| `bun run docs:source` | 生成源代码鉴别材料 |
+| `bun run docs:capture` | 自动截图用于说明书 |
+| `bun run docs:manual` | 编译 LaTeX 使用说明书 |
+| `bun run docs:agreement` | 生成合作开发协议 Word 文档 |
+| `bun run docs:all` | 执行完整材料生成流程 |
 
-## API
+## HTTP 接口
 
-| Method | Path | Description |
+| 方法 | 路径 | 说明 |
 | --- | --- | --- |
-| `GET` | `/api/health` | Service health and timestamp |
-| `GET` | `/api/floor` | Floor plan, zones, and path graph |
-| `GET` | `/api/residents` | Resident profiles and room metadata |
-| `GET` | `/api/alerts/active` | Active alerts |
-| `GET` | `/api/alerts/recent?limit=200` | Recent alert history |
-| `GET` | `/api/playback?residentId=...&from=...&to=...` | Position trail for one resident |
-| `GET` | `/api/heatmap?windowSec=3600&to=...` | Heatmap grid for a time window |
+| `GET` | `/api/health` | 服务健康检查 |
+| `GET` | `/api/floor` | 获取楼层平面图、区域和寻路节点 |
+| `GET` | `/api/residents` | 获取老人档案列表 |
+| `GET` | `/api/alerts/active` | 获取当前进行中的告警 |
+| `GET` | `/api/alerts/recent?limit=200` | 获取最近告警记录 |
+| `GET` | `/api/playback?residentId=...&from=...&to=...` | 查询指定老人的历史轨迹 |
+| `GET` | `/api/heatmap?windowSec=3600&to=...` | 生成指定时间窗口的热力网格 |
 
-## WebSocket Protocol
+## WebSocket 消息
 
-Server messages:
+服务端推送：
 
 ```ts
 type WsMessage =
@@ -134,7 +136,7 @@ type WsMessage =
   | { type: 'pong'; t: number };
 ```
 
-Client messages:
+客户端发送：
 
 ```ts
 type ClientMessage =
@@ -142,68 +144,67 @@ type ClientMessage =
   | { type: 'ping'; t: number };
 ```
 
-## Detection Rules
+## 告警规则
 
-Alert constants live in `packages/shared/src/constants.ts`.
+告警阈值集中维护在 `packages/shared/src/constants.ts`。
 
-| Rule | Default |
+| 规则 | 默认值 |
 | --- | --- |
-| Bathroom lingering | 8 minutes |
-| Corridor lingering | 5 minutes |
-| Bedroom lingering | 60 minutes |
-| Lounge lingering | 90 minutes |
-| Dining lingering | 60 minutes |
-| Entry lingering | 3 minutes |
-| Wandering window | 10 minutes |
-| Wandering threshold | 4 crossings in the same corridor segment |
-| Alert cooldown | 90 seconds for the same resident, alert type, and zone |
+| 卫生间滞留 | 8 分钟 |
+| 走廊滞留 | 5 分钟 |
+| 卧室滞留 | 60 分钟 |
+| 休闲厅滞留 | 90 分钟 |
+| 餐厅滞留 | 60 分钟 |
+| 入口滞留 | 3 分钟 |
+| 徘徊检测窗口 | 10 分钟 |
+| 徘徊触发阈值 | 同一走廊分段进入 4 次 |
+| 告警冷却 | 同一老人、同一类型、同一区域 90 秒 |
 
-Severity is derived from threshold ratio:
+严重程度按超出阈值比例划分：
 
-- `low`: reaches the threshold
-- `mid`: at least `1.5x`
-- `high`: at least `2.5x`
+- `low`：达到阈值
+- `mid`：达到阈值的 `1.5x`
+- `high`：达到阈值的 `2.5x`
 
-## Documentation Material Workflow
+## 软著材料生成
 
-The repository includes scripts for generating software-copyright registration materials. Real applicant names and signing information should stay local and must not be committed to a public repository.
+仓库包含软著材料生成脚本。真实申请人姓名、签署信息和客户资料应只保存在本地私有配置中，不应提交到公开仓库。
 
-1. Copy the example config:
+复制示例配置：
 
-   ```bash
-   cp docs/soft-copyright.example.json docs/soft-copyright.local.json
-   ```
+```bash
+cp docs/soft-copyright.example.json docs/soft-copyright.local.json
+```
 
-2. Fill local applicant information in `docs/soft-copyright.local.json`.
-3. Generate the required files:
+填写 `docs/soft-copyright.local.json` 后生成材料：
 
-   ```bash
-   bun run docs:source
-   bun run docs:manual
-   bun run docs:agreement
-   ```
+```bash
+bun run docs:source
+bun run docs:manual
+bun run docs:agreement
+```
 
-Generated PDFs, DOCX files, screenshots, LaTeX build output, and local applicant config are ignored by git.
+以下内容已被 `.gitignore` 排除：本地申请人配置、PDF/DOCX 生成产物、截图、LaTeX build 目录、临时 Word 锁文件。
 
-## Production Build
+## 生产构建
 
-Build the web app:
+构建前端：
 
 ```bash
 bun run build
 ```
 
-Start the backend:
+启动后端：
 
 ```bash
 bun run --cwd apps/server start
 ```
 
-Serve the frontend build from `apps/web/dist` with a static server or deploy it behind the same reverse proxy as the API server. The default backend port is controlled by `PORT`.
+前端构建产物位于 `apps/web/dist`，可由静态服务器托管，也可与后端服务部署在同一反向代理之后。后端默认端口为 `3000`，可通过 `PORT` 环境变量调整。
 
-## Project Notes
+## 项目说明
 
-- The simulator uses in-memory data and is intended for demonstration, testing, and documentation capture.
-- The history ring buffer keeps recent positions for playback and heatmap analysis.
-- The detection engine is rule-based and intentionally transparent, making thresholds easy to tune for different care scenarios.
-- For real deployments, replace the simulator with a positioning-device adapter while preserving the shared `Position` and `AlertEvent` contracts.
+- 当前版本使用内存模拟器生成位置数据，适合演示、测试和材料截图。
+- 历史轨迹使用环形缓冲保存，用于轨迹回放和热力分析。
+- 检测引擎采用透明规则实现，阈值可以按养老机构实际管理要求调整。
+- 如接入真实定位设备，可替换模拟器数据源，同时保留 `Position` 和 `AlertEvent` 数据契约。
