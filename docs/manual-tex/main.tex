@@ -1,0 +1,382 @@
+\documentclass[UTF8,fontset=windows,zihao=-4]{ctexart}
+
+\usepackage[a4paper,left=22mm,right=22mm,top=24mm,bottom=22mm,headheight=18pt]{geometry}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{setspace}
+\usepackage{xcolor}
+
+\graphicspath{{../screenshots/}{../diagrams/}}
+\hypersetup{hidelinks}
+\captionsetup{font=small,labelfont=bf}
+\setstretch{1.35}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.2em}
+\setlist{nosep,leftmargin=2.2em}
+\renewcommand{\arraystretch}{1.25}
+
+\newcommand{\softwareName}{智慧养老安全监护系统}
+\newcommand{\softwareVersion}{V1.0}
+\newcommand{\copyrightOwner}{著作权人待填写}
+\InputIfFileExists{local-config.tex}{}{}
+\newcommand{\menu}[1]{\textbf{#1}}
+\newcommand{\api}[1]{\nolinkurl{#1}}
+\newcommand{\redblank}[1]{{\color{red}\underline{\hspace{#1}}}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{智慧养老安全监护系统 V1.0}
+\fancyhead[R]{第 \thepage 页}
+\fancyfoot[L]{著作权人：\copyrightOwner}
+\fancyfoot[R]{使用说明书}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{28mm}
+  {\zihao{1}\bfseries \softwareName\par}
+  \vspace{8mm}
+  {\zihao{2}\bfseries \softwareVersion\ 使用说明书\par}
+  \vspace{18mm}
+  {\zihao{4} 计算机软件著作权登记文档鉴别材料\par}
+  \vfill
+  \begin{tabular}{>{\bfseries}p{36mm}p{86mm}}
+    软件全称 & 智慧养老安全监护系统 \\
+    软件版本 & V1.0 \\
+    开发完成日期 & \redblank{18mm}年\redblank{10mm}月\redblank{10mm}日 \\
+    文档类型 & 使用说明书 \\
+    适用对象 & 养老机构护理员、值班人员、系统管理员 \\
+  \end{tabular}
+  \vfill
+  {\zihao{-4} 本说明书适用于 \softwareName\ \softwareVersion，说明软件功能组成、运行环境、操作流程、主要界面和数据接口。\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{软件概述}
+
+\softwareName\ \softwareVersion 是一套面向养老机构楼层场景的安全监护与异常行为告警软件。系统通过人员位置数据，在楼层平面图上实时展示入住老人的位置、区域状态和历史活动轨迹，并根据预设规则识别走廊徘徊、卫生间滞留、公共区域长时间停留等风险行为。
+
+软件用于辅助护理人员发现潜在安全风险，减少人工巡查遗漏，提高异常事件处置效率。软件提供实时监控大屏、异常告警列表、轨迹回放、热力分析、人员档案展示、时钟倍速控制和 WebSocket 实时数据推送等功能。系统前端采用浏览器访问方式，后端提供 HTTP 接口和实时消息通道，可在值班室大屏、护理站电脑和管理端浏览器中使用。
+
+\subsection{主要功能}
+
+\begin{longtable}{p{34mm}p{118mm}}
+\toprule
+功能模块 & 功能说明 \\
+\midrule
+实时监控大屏 & 在楼层平面图上展示老人实时位置、房间区域、走廊分段、活动状态和当前告警。 \\
+异常告警 & 根据滞留阈值和徘徊规则生成告警，支持低、中、高严重程度分档。 \\
+轨迹回放 & 按老人、时间窗口查询历史位置轨迹，并在时间轴上标记告警事件。 \\
+热力分析 & 按 15 分钟、1 小时、6 小时、24 小时统计楼层区域活跃程度。 \\
+人员档案 & 展示老人姓名、性别、年龄、房间、慢病信息、紧急联系人和行为档案。 \\
+实时通信 & 使用 WebSocket 推送时钟、位置、告警、告警解除和倍速变化消息。 \\
+倍速控制 & 支持 1 倍、5 倍、10 倍、30 倍、60 倍时钟推进，用于快速查看数据变化和告警触发过程。 \\
+\bottomrule
+\end{longtable}
+
+\subsection{适用场景}
+
+本软件适用于养老院、护理院、康养中心等机构的一层或多层公共区域监护场景。使用场景包括：护理站实时查看老人位置，夜间值班人员关注走廊徘徊，护理员处理卫生间长时间滞留告警，管理人员复盘老人活动路线，运营人员通过热力图评估区域使用情况。
+
+\section{运行环境}
+
+\subsection{硬件环境}
+
+系统以浏览器和轻量级后端服务方式运行。推荐部署在普通办公电脑或小型服务器上，也可由一台电脑同时运行前端和后端。
+
+\begin{longtable}{p{38mm}p{114mm}}
+\toprule
+项目 & 推荐配置 \\
+\midrule
+处理器 & 双核及以上处理器 \\
+内存 & 4 GB 及以上，推荐 8 GB \\
+存储 & 至少 1 GB 可用空间，用于程序文件、依赖和运行日志 \\
+显示设备 & 1366$\times$768 及以上分辨率，推荐 1920$\times$1080 \\
+网络 & 前端浏览器与后端服务之间网络连通，支持 HTTP 和 WebSocket \\
+\bottomrule
+\end{longtable}
+
+\subsection{软件环境}
+
+\begin{longtable}{p{38mm}p{114mm}}
+\toprule
+项目 & 要求 \\
+\midrule
+操作系统 & Windows、Linux 或 macOS \\
+运行时 & Bun 1.3 及以上 \\
+浏览器 & Chrome、Edge 或其他现代 Chromium 内核浏览器 \\
+前端框架 & React、Vite、TypeScript \\
+后端框架 & Hono HTTP 服务，Bun WebSocket 服务 \\
+\bottomrule
+\end{longtable}
+
+\subsection{启动方式}
+
+在项目根目录安装依赖后，可通过以下命令启动系统：
+
+\begin{verbatim}
+bun install
+bun run dev
+\end{verbatim}
+
+启动后，前端默认访问地址为 \api{http://localhost:5173}，后端默认服务地址为 \api{http://localhost:3000}，WebSocket 地址为 \api{ws://localhost:3000/ws}。如果端口被占用，可根据运行环境调整前端或后端端口配置。
+
+\section{系统架构}
+
+系统由前端可视化层、后端服务层、共享类型层、位置数据层和规则检测层组成。前端负责界面呈现、交互控制和实时状态展示；后端负责人员位置处理、历史轨迹缓存、异常检测、HTTP 接口和 WebSocket 消息广播；共享层维护前后端共同使用的数据类型和阈值常量。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{architecture.png}
+  \caption{系统架构示意图}
+\end{figure}
+
+\subsection{数据流说明}
+
+系统启动后，后端位置数据模块以固定节奏推进系统时钟，并生成或接收老人当前位置。每次位置更新会写入内存环形缓冲，同时进入徘徊检测和滞留检测模块。检测模块发现新增告警或告警解除后，将事件写入告警记录，并通过 WebSocket 向前端广播。前端收到消息后更新状态仓库，实时刷新楼层平面图、告警列表、统计指标和弹窗提示。
+
+轨迹回放和热力分析通过 HTTP 接口按需查询。轨迹回放接口根据老人编号和时间范围返回位置点序列；热力分析接口根据时间窗口统计网格活跃度；人员接口和楼层接口用于前端初始化基础数据。
+
+\section{首页与导航}
+
+用户打开系统后进入监控大屏。页面顶部是统一导航栏，包含系统标识、页面切换入口、系统时钟、倍速控制和实时连接状态。导航栏提供三个主要页面入口：\menu{监控大屏}、\menu{轨迹回放}、\menu{热力分析}。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{01-dashboard-overview.png}
+  \caption{监控大屏首页}
+\end{figure}
+
+顶部右侧的连接状态用于判断前端是否已连接后端实时服务。显示“实时连接”时，系统正在接收 WebSocket 推送；显示“重连中”时，说明前端暂时无法收到后端消息，用户应检查后端服务是否运行、网络是否连通或页面是否需要刷新。
+
+倍速按钮用于控制系统时钟推进速度。用户可选择 1 倍、5 倍、10 倍、30 倍或 60 倍。需要快速查看数据变化或告警触发过程时，可选择较高倍速；日常查看可保持 1 倍。
+
+\section{实时监控大屏}
+
+\subsection{楼层平面图}
+
+监控大屏中央区域展示一楼平面图，包括卧室、走廊、卫生间、休闲厅、餐厅、护士站和入口。每位老人以移动光点显示在当前所在位置，光点随实时位置推送更新。走廊区域被划分为西段、中段和东段，用于徘徊行为统计。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{02-floor-plan.png}
+  \caption{楼层平面与实时定位}
+\end{figure}
+
+当系统检测到徘徊告警时，对应老人会在平面图上以高亮状态显示，并叠加最近一段时间的轨迹，用于帮助护理人员判断其是否在同一走廊段反复移动。护理人员可结合告警列表中的文字说明，快速定位发生异常的人员和区域。
+
+\subsection{人员档案提示}
+
+用户将鼠标悬停在老人光点上时，系统显示人员档案卡片。档案内容包括姓名、房号、性别、年龄、慢病信息、紧急联系人和行为档案。该功能用于辅助值班人员在处理告警前快速了解老人基础情况。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{03-resident-tooltip.png}
+  \caption{老人档案悬浮提示}
+\end{figure}
+
+\subsection{实时指标}
+
+页面上方的指标条展示当前在线人员、活动区域、进行中告警等统计信息。右侧面板包含实时告警、趋势和区域分布。护理人员可通过这些统计快速判断当前楼层是否存在集中活动、告警积压或区域异常。
+
+\section{异常告警}
+
+\subsection{告警类型}
+
+本版本支持两类异常告警：滞留告警和徘徊告警。
+
+\begin{longtable}{p{34mm}p{118mm}}
+\toprule
+告警类型 & 判定方式 \\
+\midrule
+滞留告警 & 老人在非走廊区域持续停留时间超过该区域类型阈值时触发，例如卫生间超过 8 分钟。 \\
+徘徊告警 & 老人在滑动时间窗口内反复进入同一走廊分段，进入次数达到阈值时触发。 \\
+\bottomrule
+\end{longtable}
+
+告警严重程度根据超出阈值的比例分为低、中、高。默认情况下，达到阈值即为低级告警；达到阈值 1.5 倍及以上为中级告警；达到阈值 2.5 倍及以上为高级告警。相同老人、相同告警类型、相同区域在短时间内设有冷却时间，避免重复刷屏。
+
+\subsection{滞留规则}
+
+系统按区域类型设置滞留阈值。卧室、休闲厅、餐厅等区域允许较长停留；卫生间、入口、护士站等区域阈值较短。默认阈值如下：
+
+\begin{longtable}{p{42mm}p{42mm}p{68mm}}
+\toprule
+区域类型 & 默认阈值 & 说明 \\
+\midrule
+卧室 & 60 分钟 & 白天长时间不动可能需要关注 \\
+卫生间 & 8 分钟 & 超过阈值需关注是否摔倒或不适 \\
+走廊 & 5 分钟 & 走廊单点停留异常，本版本主要对走廊执行徘徊检测 \\
+休闲厅 & 90 分钟 & 公共活动区域允许较长停留 \\
+餐厅 & 60 分钟 & 用餐和活动区域 \\
+护士站 & 30 分钟 & 非常规老人停留区域 \\
+入口 & 3 分钟 & 出入口区域停留需要及时确认 \\
+\bottomrule
+\end{longtable}
+
+\subsection{徘徊规则}
+
+徘徊检测以走廊分段为基础。系统在 10 分钟滑动窗口内统计老人进入同一走廊段的次数，当次数达到 4 次时触发徘徊告警。触发后，系统会保留对应时间段内的轨迹片段，并在监控大屏上用高亮轨迹辅助确认。
+
+\subsection{告警处理}
+
+告警发生时，右侧实时告警列表新增记录，屏幕右上角弹出提示，并伴随声音提醒。用户点击告警记录后，系统跳转到轨迹回放页面，并自动带入对应老人，便于查看告警发生前后的移动轨迹。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{04-dashboard-with-alerts.png}
+  \caption{监控大屏中的告警状态}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{05-alert-feed.png}
+  \caption{实时告警列表}
+\end{figure}
+
+\section{轨迹回放}
+
+轨迹回放页面用于按人员查询历史位置，并复盘指定时间窗口内的活动路线。页面左侧为老人列表和搜索框，右侧为轨迹地图，下方为时间轴控制区。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{06-playback.png}
+  \caption{轨迹回放页面}
+\end{figure}
+
+\subsection{选择人员}
+
+用户可在左侧列表中直接点击老人，也可在搜索框输入姓名、房号或编号进行筛选。选中老人后，右侧标题会显示当前回放对象，系统自动拉取该老人指定时间范围内的轨迹数据。
+
+\subsection{选择时间窗口}
+
+页面右上方提供 15 分钟、1 小时、4 小时、24 小时等时间窗口按钮。系统根据当前系统时钟计算查询起止时间，并从后端历史缓冲中获取对应轨迹点。时间窗口越长，显示的轨迹范围越完整；时间窗口越短，越便于查看告警前后的细节。
+
+\subsection{播放与定位}
+
+下方时间轴支持播放、暂停、拖动和倍速回放。时间轴上的告警标记用于提示异常发生位置。用户可拖动时间轴游标查看指定时刻的位置，也可点击播放按钮自动回放。播放过程中，地图上的当前位置光点会随时间推进移动。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{07-playback-timeline.png}
+  \caption{轨迹回放时间轴}
+\end{figure}
+
+\section{热力分析}
+
+热力分析页面用于查看楼层区域在一定时间范围内的活动密度。系统将楼层划分为网格，并根据历史位置点统计每个网格的活跃程度，以颜色叠加的方式显示在楼层平面图上。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{08-heatmap-6h.png}
+  \caption{6 小时热力分析}
+\end{figure}
+
+用户可选择 15 分钟、1 小时、6 小时或 24 小时窗口。较短窗口用于查看当前或近期活动热点，较长窗口用于观察全天区域使用规律。颜色越接近红色，表示该区域在所选时间窗口内活动越集中。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{09-heatmap-24h.png}
+  \caption{24 小时热力分析}
+\end{figure}
+
+\section{接口与消息说明}
+
+\subsection{HTTP 接口}
+
+后端提供以下 HTTP 接口供前端初始化和查询数据：
+
+\begin{longtable}{p{42mm}p{36mm}p{74mm}}
+\toprule
+接口 & 方法 & 说明 \\
+\midrule
+\api{/api/health} & GET & 健康检查，返回服务状态和时间戳。 \\
+\api{/api/floor} & GET & 返回楼层平面、区域和寻路节点信息。 \\
+\api{/api/residents} & GET & 返回老人基础档案列表。 \\
+\api{/api/alerts/active} & GET & 返回当前进行中的告警。 \\
+\api{/api/alerts/recent} & GET & 返回最近告警记录，可传入 limit 参数。 \\
+\api{/api/playback} & GET & 根据 residentId、from、to 查询老人轨迹。 \\
+\api{/api/heatmap} & GET & 根据 windowSec、to 生成热力网格数据。 \\
+\bottomrule
+\end{longtable}
+
+\subsection{WebSocket 消息}
+
+前端连接 \api{/ws} 后，后端会发送初始化消息、位置更新、告警新增、告警解除和倍速变化消息。前端也可向后端发送设置倍速和心跳消息。
+
+\begin{longtable}{p{36mm}p{116mm}}
+\toprule
+消息类型 & 说明 \\
+\midrule
+\api{hello} & 连接建立后的初始化消息，包含系统时钟、当前倍速和楼层编号。 \\
+\api{tick} & 周期性位置更新消息，包含当前系统时钟和所有老人位置。 \\
+\api{alert} & 新增告警事件，包含告警编号、老人编号、区域、严重程度和消息文本。 \\
+\api{alert.resolved} & 告警解除消息，包含告警编号和结束时间。 \\
+\api{speed} & 系统倍速变化消息。 \\
+\api{pong} & 心跳响应消息。 \\
+\bottomrule
+\end{longtable}
+
+\section{数据字段说明}
+
+\subsection{老人档案}
+
+老人档案包含编号、姓名、性别、年龄、房间、慢病信息、紧急联系人和行为档案。行为档案用于区分不同活动倾向，例如常规活动、活跃、嗜睡、夜游、卫生间停留偏长和迷路倾向。
+
+\begin{longtable}{p{36mm}p{116mm}}
+\toprule
+字段 & 说明 \\
+\midrule
+\api{id} & 老人唯一编号。 \\
+\api{name} & 老人姓名。 \\
+\api{gender} & 性别，M 表示男，F 表示女。 \\
+\api{age} & 年龄。 \\
+\api{room} & 所属房间区域编号。 \\
+\api{conditions} & 慢病或重点关注信息。 \\
+\api{emergencyContact} & 紧急联系人。 \\
+\api{profile} & 行为档案，用于区分活动倾向。 \\
+\bottomrule
+\end{longtable}
+
+\subsection{告警事件}
+
+告警事件包含告警编号、老人编号、告警类型、区域编号、严重程度、开始时间、结束时间和告警描述。徘徊告警还可附带轨迹片段，用于前端高亮显示。
+
+\section{常见问题}
+
+\subsection{页面显示重连中}
+
+出现“重连中”通常表示前端未连接到后端 WebSocket 服务。请确认后端服务是否已启动，默认地址是否为 \api{http://localhost:3000}，浏览器是否能访问 \api{/api/health}，以及代理配置是否正确。
+
+\subsection{告警未立即产生}
+
+系统告警基于系统时间和行为规则生成。若处于 1 倍速，触发异常可能需要等待较长时间。需要快速查看告警触发过程时，可将倍速切换为 30 倍或 60 倍，加快系统时钟推进。
+
+\subsection{轨迹回放为空}
+
+轨迹回放依赖后端历史缓冲。若系统刚启动，所选时间窗口内可能尚未积累足够位置点。可等待一段时间后重试，或缩短查询窗口。
+
+\subsection{热力图颜色不明显}
+
+热力图颜色取决于所选时间窗口内的位置点密度。若活动量较低，可切换到 6 小时或 24 小时窗口，也可提高系统倍速后等待数据积累。
+
+\section{维护与注意事项}
+
+软件名称、版本号、说明书标题、源程序材料页眉和合作开发协议中的软件名称应保持一致，不得混用简称或其他版本写法。
+
+实际部署时，如接入定位设备，应将位置数据模块切换为设备数据输入，并保留相同的数据结构或适配层。若修改告警阈值、楼层平面、老人档案或接口字段，应同步更新说明书，确保文档内容与软件实际功能一致。
+
+\end{document}

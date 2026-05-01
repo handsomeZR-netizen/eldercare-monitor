@@ -1,0 +1,29 @@
+{
+  "name": "eldercare-monitor",
+  "private": true,
+  "version": "1.0.0",
+  "description": "智慧养老 · 异常徘徊与滞留检测系统（演示版）",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c cyan,green \"bun run --cwd apps/server dev\" \"bun run --cwd apps/web dev\"",
+    "dev:server": "bun run --cwd apps/server dev",
+    "dev:web": "bun run --cwd apps/web dev",
+    "build": "bun run --cwd apps/web build",
+    "preview": "bun run --cwd apps/web preview",
+    "docs:scan": "bun run scripts/scan-source.ts",
+    "docs:source": "bun run scripts/build-source-pdf.ts",
+    "docs:capture": "bun run scripts/capture-screens.ts",
+    "docs:manual": "bun run scripts/build-manual-tex.ts",
+    "docs:agreement": "bun run scripts/build-coop-agreement.ts",
+    "docs:all": "bun run docs:source && bun run docs:capture && bun run docs:manual && bun run docs:agreement"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "docx": "^9.6.1",
+    "puppeteer": "^24.42.0",
+    "typescript": "^5.6.3"
+  }
+}

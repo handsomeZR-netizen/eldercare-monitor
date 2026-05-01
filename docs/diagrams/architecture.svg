@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 540" font-family="SimSun, 'Microsoft YaHei', sans-serif">
+  <defs>
+    <linearGradient id="lyr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5fbff"/>
+      <stop offset="100%" stop-color="#e3f1fb"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- frame -->
+  <rect x="1" y="1" width="918" height="538" fill="#fff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="460" y="32" text-anchor="middle" font-size="18" fill="#0f172a" font-weight="700">智慧养老安全监护系统 V1.0 · 总体架构</text>
+
+  <!-- Layer: 数据层 -->
+  <rect x="40" y="60" width="840" height="60" fill="url(#lyr)" stroke="#94a3b8"/>
+  <text x="60" y="96" font-size="14" fill="#0f172a" font-weight="700">领域 / 数据层</text>
+  <rect x="220" y="72" width="200" height="36" fill="#fff" stroke="#94a3b8"/>
+  <text x="320" y="95" text-anchor="middle" font-size="13" fill="#0f172a">packages/shared 类型与常量</text>
+  <rect x="450" y="72" width="200" height="36" fill="#fff" stroke="#94a3b8"/>
+  <text x="550" y="95" text-anchor="middle" font-size="13" fill="#0f172a">data/floor 楼层与节点图</text>
+  <rect x="680" y="72" width="180" height="36" fill="#fff" stroke="#94a3b8"/>
+  <text x="770" y="95" text-anchor="middle" font-size="13" fill="#0f172a">data/residents 老人档案</text>
+
+  <!-- Layer: 模拟与采集层 -->
+  <rect x="40" y="140" width="840" height="60" fill="url(#lyr)" stroke="#94a3b8"/>
+  <text x="60" y="176" font-size="14" fill="#0f172a" font-weight="700">模拟 / 采集层</text>
+  <rect x="220" y="152" width="180" height="36" fill="#fff" stroke="#94a3b8"/>
+  <text x="310" y="175" text-anchor="middle" font-size="13" fill="#0f172a">sim/simulator 1Hz tick</text>
+  <rect x="420" y="152" width="160" height="36" fill="#fff" stroke="#94a3b8"/>
+  <text x="500" y="175" text-anchor="middle" font-size="13" fill="#0f172a">sim/pathing BFS 寻路</text>
+  <rect x="600" y="152" width="180" height="36" fill="#fff" stroke="#94a3b8"/>
+  <text x="690" y="175" text-anchor="middle" font-size="13" fill="#0f172a">sim/profiles 行为档案</text>
+
+  <!-- Layer: 检测算法层 -->
+  <rect x="40" y="220" width="840" height="60" fill="url(#lyr)" stroke="#94a3b8"/>
+  <text x="60" y="256" font-size="14" fill="#0f172a" font-weight="700">检测算法层</text>
+  <rect x="220" y="232" width="180" height="36" fill="#fff" stroke="#94a3b8"/>
+  <text x="310" y="255" text-anchor="middle" font-size="13" fill="#0f172a">detector/linger 滞留</text>
+  <rect x="420" y="232" width="180" height="36" fill="#fff" stroke="#94a3b8"/>
+  <text x="510" y="255" text-anchor="middle" font-size="13" fill="#0f172a">detector/wander 徘徊</text>
+  <rect x="620" y="232" width="180" height="36" fill="#fff" stroke="#94a3b8"/>
+  <text x="710" y="255" text-anchor="middle" font-size="13" fill="#0f172a">history 环形缓冲 / 热力</text>
+
+  <!-- Layer: 服务层 -->
+  <rect x="40" y="300" width="840" height="60" fill="url(#lyr)" stroke="#94a3b8"/>
+  <text x="60" y="336" font-size="14" fill="#0f172a" font-weight="700">服务 / 协议层</text>
+  <rect x="220" y="312" width="180" height="36" fill="#fff" stroke="#94a3b8"/>
+  <text x="310" y="335" text-anchor="middle" font-size="13" fill="#0f172a">Hono HTTP /api/*</text>
+  <rect x="420" y="312" width="180" height="36" fill="#fff" stroke="#94a3b8"/>
+  <text x="510" y="335" text-anchor="middle" font-size="13" fill="#0f172a">Bun WebSocket /ws</text>
+  <rect x="620" y="312" width="180" height="36" fill="#fff" stroke="#94a3b8"/>
+  <text x="710" y="335" text-anchor="middle" font-size="13" fill="#0f172a">告警日志 alerts/log</text>
+
+  <!-- Layer: 可视化层 -->
+  <rect x="40" y="380" width="840" height="80" fill="url(#lyr)" stroke="#94a3b8"/>
+  <text x="60" y="424" font-size="14" fill="#0f172a" font-weight="700">前端可视化层</text>
+  <rect x="220" y="395" width="180" height="50" fill="#fff" stroke="#94a3b8"/>
+  <text x="310" y="418" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="600">实时监控大屏</text>
+  <text x="310" y="436" text-anchor="middle" font-size="11" fill="#475569">FloorPlan + 告警 Feed</text>
+  <rect x="420" y="395" width="180" height="50" fill="#fff" stroke="#94a3b8"/>
+  <text x="510" y="418" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="600">轨迹回放</text>
+  <text x="510" y="436" text-anchor="middle" font-size="11" fill="#475569">时间轴 + 红色事件标记</text>
+  <rect x="620" y="395" width="180" height="50" fill="#fff" stroke="#94a3b8"/>
+  <text x="710" y="418" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="600">热力分析</text>
+  <text x="710" y="436" text-anchor="middle" font-size="11" fill="#475569">15m / 1h / 6h / 24h</text>
+
+  <!-- side blocks left -->
+  <rect x="40" y="395" width="160" height="50" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="120" y="418" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="600">浏览器</text>
+  <text x="120" y="436" text-anchor="middle" font-size="11" fill="#475569">Chrome / Edge</text>
+
+  <rect x="820" y="395" width="60" height="50" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="850" y="418" text-anchor="middle" font-size="11" fill="#0f172a">护理员</text>
+  <text x="850" y="434" text-anchor="middle" font-size="11" fill="#0f172a">值班</text>
+
+  <!-- arrows between layers (centerline) -->
+  <line x1="460" y1="120" x2="460" y2="138" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="460" y1="200" x2="460" y2="218" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="460" y1="280" x2="460" y2="298" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="460" y1="360" x2="460" y2="378" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <!-- right captions -->
+  <text x="870" y="100" text-anchor="end" font-size="11" fill="#64748b">类型 / 楼层 / 档案种子</text>
+  <text x="870" y="180" text-anchor="end" font-size="11" fill="#64748b">每秒生成位置流</text>
+  <text x="870" y="260" text-anchor="end" font-size="11" fill="#64748b">规则引擎判定告警</text>
+  <text x="870" y="340" text-anchor="end" font-size="11" fill="#64748b">HTTP / WebSocket</text>
+  <text x="870" y="450" text-anchor="end" font-size="11" fill="#64748b">三页 React 应用</text>
+
+  <!-- footnote -->
+  <text x="460" y="500" text-anchor="middle" font-size="11" fill="#475569">数据自下而上：领域类型 → 模拟采集 → 检测算法 → 服务广播 → 浏览器可视化（实时+历史+统计）</text>
+</svg>

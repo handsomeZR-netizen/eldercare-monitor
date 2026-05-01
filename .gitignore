@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.bun/
+.DS_Store
+.idea/
+.vscode/
+.claude/
+*.log
+.cache/
+*.tsbuildinfo
+
+# Local soft-copyright applicant data and generated review materials.
+docs/soft-copyright.local.json
+docs/manual-tex/local-config.tex
+docs/manual-tex/build/
+docs/source-code.html
+docs/source-code.pdf
+docs/user-manual.pdf
+docs/co-development-agreement.docx
+docs/*preview*.png
+docs/screenshots/
+软著要求.md
